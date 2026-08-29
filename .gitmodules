@@ -1,0 +1,3 @@
+[submodule "omarchy/.config/omarchy/plugins/io.github.aryan-techie.todoist"]
+	path = omarchy/.config/omarchy/plugins/io.github.aryan-techie.todoist
+	url = https://github.com/Aryan-Techie/omarchy-todoist.git
