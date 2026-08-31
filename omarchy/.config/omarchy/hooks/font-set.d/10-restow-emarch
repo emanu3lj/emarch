@@ -1,0 +1,28 @@
+#!/bin/bash
+# omarchy-font-set rewrites ~/.config/{alacritty,ghostty,foot} with `sed -i`.
+# sed -i replaces a symlink with a regular file, which silently un-stows those
+# configs and orphans the copies in ~/emarch. Re-adopt the rewritten files and
+# restore the symlinks.
+#
+# Note: omarchy-font-set hardcodes size=9 for foot, so check `git diff` in
+# ~/emarch afterwards if you keep a different size.
+
+set -u
+EMARCH="$HOME/emarch"
+
+[[ -d $EMARCH ]] || exit 0
+command -v stow >/dev/null || exit 0
+
+cd "$EMARCH" || exit 0
+
+restowed=()
+for pkg in alacritty ghostty foot; do
+  [[ -d $pkg ]] || continue
+  if stow --adopt "$pkg" >/dev/null 2>&1; then
+    restowed+=("$pkg")
+  fi
+done
+
+if ((${#restowed[@]})) && command -v notify-send >/dev/null; then
+  notify-send "emarch" "Re-stowed after font change: ${restowed[*]}. Check git diff."
+fi
