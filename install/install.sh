@@ -1,8 +1,9 @@
 #!/bin/bash
 
-set -e
+set -eEo pipefail
 
-echo "Staring install"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-##install and Configure Shell
-source ./shell/install.sh
+source "$SCRIPT_DIR/configs/all.sh"
+
+echo "Done."

@@ -1,0 +1,4 @@
+--target=/home/ema
+--ignore=^\.DS_Store$
+--ignore=.*\.bak(\.[0-9]+)?$
+--ignore=.*\.omarchy-upgrade-to-.*\.bak$
