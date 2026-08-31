@@ -21,7 +21,6 @@ Every top-level directory is a stow package whose contents mirror `$HOME`.
 
 ```
 alacritty/  .config/alacritty/alacritty.toml    default + font size 10
-claude/     .local/share/applications/          Claude.desktop + icon
 git/        .gitconfig
 hypr/       .config/hypr/bindings.lua           SUPER+SHIFT+A -> Claude
 omarchy/    .config/omarchy/                    shell.json, font-set hook,
@@ -83,3 +82,8 @@ repairs it with `stow --adopt`. Check `git diff` after changing fonts — omarch
 
 ghostty and foot are deliberately untracked: alacritty is the terminal
 (`xdg-terminals.list`), so they just use the Omarchy defaults.
+
+Personal webapp launcher entries (`~/.local/share/applications/{Claude,ChatGPT,
+Figma,GitHub,Tailscale,windows-vm}.desktop`) are untracked too. The Hyprland
+webapp bindings don't depend on them — `omarchy-launch-webapp` reads the
+*browser's* desktop file, not the app's.
