@@ -22,8 +22,6 @@ Every top-level directory is a stow package whose contents mirror `$HOME`.
 ```
 alacritty/  .config/alacritty/alacritty.toml    default + font size 10
 claude/     .local/share/applications/          Claude.desktop + icon
-foot/       .config/foot/foot.ini               default + font size 10
-ghostty/    .config/ghostty/config              default + font size 10
 git/        .gitconfig
 hypr/       .config/hypr/bindings.lua           SUPER+SHIFT+A -> Claude
 omarchy/    .config/omarchy/                    shell.json, font-set hook,
@@ -38,7 +36,8 @@ Packages hold **only what is actually overridden**. Anything byte-identical to
 `/usr/share/omarchy/config/` belongs upstream, not here. To check for drift:
 
 ```sh
-diff /usr/share/omarchy/config/foot/foot.ini ~/emarch/foot/.config/foot/foot.ini
+diff /usr/share/omarchy/config/alacritty/alacritty.toml \
+     ~/emarch/alacritty/.config/alacritty/alacritty.toml
 ```
 
 nvim is not tracked — this machine runs the Omarchy LazyVim starter. The old
@@ -74,11 +73,13 @@ since adopt overwrites the repo copy with whatever is currently live.
 
 ## Gotcha: `omarchy font set`
 
-`omarchy-font-set` rewrites `~/.config/{alacritty,ghostty,foot}` with `sed -i`,
-which **replaces a symlink with a regular file** — silently un-stowing those
-configs and orphaning the copies here.
+`omarchy-font-set` rewrites `~/.config/alacritty/alacritty.toml` with `sed -i`,
+which **replaces a symlink with a regular file** — silently un-stowing it and
+orphaning the copy here.
 
 `omarchy/.config/omarchy/hooks/font-set.d/10-restow-emarch` runs afterwards and
-repairs it with `stow --adopt`. Check `git diff` after changing fonts: omarchy
-hardcodes `size=9` for foot, and its `family = ".*"` sed is greedy enough to
-drop alacritty's `style = "Regular"` field.
+repairs it with `stow --adopt`. Check `git diff` after changing fonts — omarchy's
+`family = ".*"` sed is greedy enough to drop alacritty's `style = "Regular"` field.
+
+ghostty and foot are deliberately untracked: alacritty is the terminal
+(`xdg-terminals.list`), so they just use the Omarchy defaults.
