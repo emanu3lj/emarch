@@ -6,8 +6,7 @@ My Omarchy/Arch dotfiles, managed with [GNU Stow](https://www.gnu.org/software/s
 
 1. Install Omarchy
 2. `git clone --recurse-submodules <this repo> ~/emarch`
-3. `cd ~/emarch && ./install/install.sh`
-4. `cd ~/emarch && stow <package>...`
+3. `cd ~/emarch && stow <package>...`
 
 ## Requirements
 
@@ -44,7 +43,6 @@ hand-rolled `vim.pack` config is in history at `ae361f8`.
 
 Not stow packages:
 
-- `install/` — bootstrap scripts
 - `default/`, `dotfiles/` — pre-stow legacy (waybar script, oh-my-zsh `.zshrc`)
 
 ## Usage
