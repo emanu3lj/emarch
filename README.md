@@ -27,7 +27,6 @@ omarchy/    .config/omarchy/                    shell.json, font-set hook,
 tmux/       .config/tmux/tmux.conf              sources the omarchy default,
                                                 then tmux-resurrect
 xdg/        .config/xdg-terminals.list
-xremap/     .config/xremap/config.yml
 ```
 
 Packages hold **only what is actually overridden**. Anything byte-identical to
@@ -80,6 +79,10 @@ repairs it with `stow --adopt`. Check `git diff` after changing fonts — omarch
 
 ghostty and foot are deliberately untracked: alacritty is the terminal
 (`xdg-terminals.list`), so they just use the Omarchy defaults.
+
+Personal odds and ends live in `~/.bkg`, not here (e.g. `xremap-config.yml` — the
+package is installed but not running; xremap would read it from
+`~/.config/xremap/config.yml`).
 
 Personal webapp launcher entries (`~/.local/share/applications/{Claude,ChatGPT,
 Figma,GitHub,Tailscale,windows-vm}.desktop`) are untracked too. The Hyprland
