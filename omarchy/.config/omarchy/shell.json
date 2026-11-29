@@ -13,10 +13,16 @@
           "verticalFormat": "HH\n—\nmm"
         },
         {
+          "id": "omarchy.elsewhen"
+        },
+        {
           "id": "omarchy.keyboard-layout"
         },
         {
           "id": "omarchy.weather"
+        },
+        {
+          "id": "akshar.radio-atlas"
         },
         {
           "id": "omarchy.system-update"
@@ -35,6 +41,9 @@
           "id": "omarchy.tray"
         },
         {
+          "id": "io.github.the0kanu.network-panel-plus"
+        },
+        {
           "id": "io.github.aryan-techie.todoist"
         },
         {
@@ -45,9 +54,6 @@
         },
         {
           "id": "omarchy.bluetooth"
-        },
-        {
-          "id": "omarchy.network"
         },
         {
           "id": "omarchy.audio"
@@ -63,10 +69,17 @@
     "position": "top",
     "transparent": true
   },
+  "disabledPlugins": [
+    "omarchy.lock"
+  ],
   "idle": {
     "lock": 300,
     "screensaver": 150
   },
-  "plugins": [],
+  "plugins": [
+    {
+      "id": "ema.lock"
+    }
+  ],
   "version": 1
 }

@@ -1,0 +1,12 @@
+local map = vim.keymap.set
+
+map("n", "<Esc>", "<cmd>nohlsearch<CR>", { desc = "Clear search highlight" })
+map("n", "<leader>h", "<cmd>edit " .. vim.fn.stdpath("config") .. "/README.md<CR>", { desc = "Cheat sheet" })
+vim.api.nvim_create_user_command("RustHelp", "edit " .. vim.fn.stdpath("config") .. "/rust/doc.md", { desc = "Rust commands" })
+
+map("n", "<M-j>", "<cmd>cnext<CR>", { desc = "Quickfix next" })
+map("n", "<M-k>", "<cmd>cprev<CR>", { desc = "Quickfix prev" })
+
+map("n", "<leader>cd", ":lcd %:p:h<CR>", { desc = "Change local dir to file path" })
+map("n", "tn", ":tabnew<CR>", { desc = "New tab" })
+map("n", "tq", ":tabclose<CR>", { desc = "Close tab" })

@@ -1,0 +1,16 @@
+# The "Setup" session: shell | claude side by side, plus a spare shell window.
+#   load:    tmuxp load setup
+#   re-save: tmuxp freeze Setup -o ~/.config/tmuxp/setup.yaml --force
+# (a re-save writes `shell_command: bash` for plain shells; delete those lines,
+# or every shell pane starts a nested bash). Also delete the `sidebar.sh render`
+# pane: the session sidebar adds itself, so keeping it gives you two.
+session_name: Setup
+start_directory: "~"
+windows:
+  - layout: even-horizontal
+    focus: true
+    panes:
+      - focus: true
+      - claude
+  - panes:
+      - null
