@@ -1,3 +1,6 @@
 [submodule "omarchy/.config/omarchy/plugins/io.github.aryan-techie.todoist"]
 	path = omarchy/.config/omarchy/plugins/io.github.aryan-techie.todoist
 	url = https://github.com/Aryan-Techie/omarchy-todoist.git
+[submodule "omarchy/.config/omarchy/plugins/akshar.radio-atlas"]
+	path = omarchy/.config/omarchy/plugins/akshar.radio-atlas
+	url = https://github.com/AksharP5/omarchy-radio-atlas.git

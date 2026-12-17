@@ -15,5 +15,6 @@ source "$OMARCHY_PATH/default/bash/rc"
 
 # My own functions, from ~/.config/shell (emarch shell package)
 source "$HOME/.config/shell/functions/panecd.sh"
+source "$HOME/.config/shell/functions/sshpick.sh"
 alias c="claude"
 . "$HOME/.cargo/env"

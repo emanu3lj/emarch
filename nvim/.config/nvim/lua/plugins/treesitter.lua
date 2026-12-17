@@ -7,6 +7,7 @@ require("nvim-treesitter").install({
   "gosum",
   "gowork",
   "c_sharp",
+  "python",
   "json",
   "yaml",
   "toml",

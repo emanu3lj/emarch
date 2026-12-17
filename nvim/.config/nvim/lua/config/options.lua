@@ -14,3 +14,13 @@ vim.o.splitbelow = true
 vim.o.clipboard = "unnamedplus"
 vim.o.undofile = true
 vim.o.swapfile = false
+-- How long the cursor rests before the name under it lights up everywhere
+-- (lsp.lua). The default, 4 seconds, feels like never.
+vim.o.updatetime = 250
+
+-- Folds follow the code: zc closes the fn / impl / block under the cursor,
+-- zo opens it, za toggles, zM closes all, zR opens all. Files open unfolded.
+vim.o.foldmethod = "expr"
+vim.o.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+vim.o.foldlevelstart = 99
+vim.o.foldtext = "" -- a closed fold shows its first line, in color

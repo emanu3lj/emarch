@@ -2,4 +2,4 @@
 	name = Emanuel
 	email = emanuel_joh@hotmail.com
 [url "git@github.com:"]
-	insteadOf = https://github.com/
+	pushInsteadOf = https://github.com/
